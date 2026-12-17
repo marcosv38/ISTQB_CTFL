@@ -1,2 +1,154 @@
-# ISTQB_CTFL
-Prompts de inteligência artificial aplicados ao estudo para certificação
+# Tutor e Treinador CTFL 4.0 com Claude
+
+Prompts para montar dois assistentes de estudo no **Claude (Projetos)** para a certificação **ISTQB® Certified Tester Foundation Level (CTFL) v4.0**, em português do Brasil:
+
+- **Tutor CTFL**: monta o plano de estudos, explica o Syllabus, consulta o glossário e conduz a prática com os **Exames de Exemplo A e B oficiais**.
+- **Treinador CTFL**: gera **questões inéditas baseadas apenas no Syllabus** e direciona o treino para os seus pontos fracos, usando um registro de desempenho que é atualizado a cada sessão.
+
+> **Aviso:** este é um projeto pessoal de estudo, sem vínculo com o ISTQB® ou o BSTQB. ISTQB® é marca registrada do International Software Testing Qualifications Board. As questões geradas pelo Treinador **não são oficiais**.
+
+---
+
+## Os dois assistentes
+
+| | Tutor CTFL | Treinador CTFL |
+|---|---|---|
+| **Para quê** | Plano de estudos, explicações do Syllabus, glossário, prática e simulados com os exames oficiais | Treino adaptativo com questões novas focadas nos seus erros |
+| **Base de conhecimento** | Syllabus + glossário + Exames A e B (questões e respostas) | **Somente o Syllabus** (+ registro de desempenho) |
+| **Cria questões novas?** | Não. Usa só as questões oficiais dos Exames A e B | Sim, sempre ligadas a um objetivo de aprendizagem e a um trecho do Syllabus |
+| **Como "lembra" de você** | Conversas e documentos do projeto | Arquivo `registro_de_desempenho.md` |
+| **Prompt** | [`prompts/tutor-ctfl.md`](prompts/tutor-ctfl.md) | [`prompts/treinador-ctfl.md`](prompts/treinador-ctfl.md) |
+
+Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Nenhum deles usa conhecimento externo nem versões anteriores do Syllabus (ex.: 3.1), e toda explicação ou correção cita a seção correspondente.
+
+---
+
+## Estrutura do repositório
+
+```
+.
+├── README.md
+├── prompts/
+│   ├── tutor-ctfl.md                  # instruções do projeto Tutor CTFL
+│   └── treinador-ctfl.md              # instruções do projeto Treinador CTFL
+├── templates/
+│   └── registro_de_desempenho.md      # modelo do registro usado pelo Treinador
+└── base-de-conhecimento/
+    ├── syllabus_ctfl_4.0br.pdf
+    ├── search_result_17112026.pdf     # glossário
+    ├── ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7BR.pdf
+    ├── ISTQB_CTFL_v4.0_Sample-Exam-A-Answers_v1.7BR.pdf
+    ├── ISTQB_CTFL_v4.0_Sample-Exam-B-Questions_v1.7BR.pdf
+    └── ISTQB_CTFL_v4.0_Sample-Exam-B-Answers_v1.7BR.pdf
+```
+
+---
+
+## Como usar
+
+### 1. Tutor CTFL
+
+1. Crie um projeto no Claude (ex.: "CTFL - Tutor").
+2. Cole o conteúdo de [`prompts/tutor-ctfl.md`](prompts/tutor-ctfl.md) nas instruções do projeto.
+3. Adicione à base de conhecimento os **6 arquivos** de `base-de-conhecimento/`. **Não renomeie os arquivos**, porque o prompt se refere a eles pelo nome.
+4. Abra uma conversa. Se você não fizer um pedido específico, o tutor se apresenta e oferece:
+   1. Montar um plano de estudos
+   2. Estudar um capítulo ou tema do Syllabus
+   3. Consultar um termo do glossário
+   4. Praticar com questões dos Exames A e B
+
+**Dicas:**
+- Para o plano de estudos, o tutor pergunta a data da prova, quantas horas você tem por semana e sua experiência com teste. O plano segue a ordem do Syllabus e distribui as sessões conforme o tempo de estudo indicado para cada capítulo.
+- Reserve **um exame inteiro (ex.: Exame B) para o simulado final** e use o outro na prática por capítulo. Assim o resultado do simulado mede de verdade o que você aprendeu.
+- Na prática, escolha entre **modo estudo** (correção após cada questão) e **modo prova** (correção no final). Cada correção traz o gabarito oficial, a justificativa do arquivo de respostas, o objetivo de aprendizagem, o nível K e a seção do Syllabus para revisar.
+
+### 2. Treinador CTFL
+
+1. Crie **outro projeto**, separado do Tutor (ex.: "CTFL - Treinador").
+2. Cole o conteúdo de [`prompts/treinador-ctfl.md`](prompts/treinador-ctfl.md) nas instruções do projeto.
+3. Adicione à base de conhecimento **somente o Syllabus** (`syllabus_ctfl_4.0br.pdf`).
+   - *Por que só o Syllabus?* Para que todas as questões venham do Syllabus e o agente não copie questões dos exames oficiais.
+4. *(Opcional)* Para começar já com o seu histórico, preencha o [`templates/registro_de_desempenho.md`](templates/registro_de_desempenho.md), anexe-o na primeira conversa e peça: *"crie o documento registro_de_desempenho.md no projeto com este conteúdo"*. Sem registro, o Treinador propõe um **diagnóstico** inicial (cerca de 15 questões).
+5. Peça *"treinar pontos fracos"*, *"diagnóstico"*, *"treinar o capítulo 4"* ou *"simulado gerado"*.
+
+**Como o Treinador aprende com seus erros:**
+- Cada erro é classificado por objetivo de aprendizagem e por **padrão de erro**: P1 palavra certa ligada ao elemento errado; P2 sentido "de mercado" × sentido do Syllabus; P3 sequência ou momento; P4 formulação literal (K1); P5 cálculo (K3); P6 armadilha de "NÃO"/"MENOS"; P7 quantidade de opções; P8 metade certa e metade errada.
+- Cada lote de 10 questões tem cerca de **60% de objetivos fracos**, 25% de objetivos pouco praticados e 15% de revisão dos fortes.
+- Um objetivo sai da lista de fracos só depois de **3 acertos seguidos** em questões diferentes.
+- Ao fim de cada lote, o registro é atualizado:
+  - se a conversa puder editar documentos do projeto, **o próprio agente grava** o `registro_de_desempenho.md`;
+  - se não puder, ele entrega o texto completo e **você substitui o arquivo** na base de conhecimento.
+
+> O Claude não guarda nada automaticamente entre conversas. O registro de desempenho é a "memória" do Treinador: mantenha-o atualizado.
+
+---
+
+## Base de conhecimento
+
+| Arquivo | Conteúdo | Usado por | Fonte oficial |
+|---|---|---|---|
+| `syllabus_ctfl_4.0br.pdf` | Syllabus CTFL 4.0 em português (documento principal) | Tutor e Treinador | [ISTQB](https://www.istqb.org/certifications/certified-tester-foundation-level) / [BSTQB](https://bstqb.org.br) |
+| `search_result_17112026.pdf` | Exportação de busca no Glossário ISTQB® | Tutor | [glossary.istqb.org](https://glossary.istqb.org) |
+| `ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7BR.pdf` | Exame de Exemplo A: questões | Tutor | [ISTQB](https://www.istqb.org/certifications/certified-tester-foundation-level) / [BSTQB](https://bstqb.org.br) |
+| `ISTQB_CTFL_v4.0_Sample-Exam-A-Answers_v1.7BR.pdf` | Exame de Exemplo A: gabarito e justificativas | Tutor | idem |
+| `ISTQB_CTFL_v4.0_Sample-Exam-B-Questions_v1.7BR.pdf` | Exame de Exemplo B: questões | Tutor | idem |
+| `ISTQB_CTFL_v4.0_Sample-Exam-B-Answers_v1.7BR.pdf` | Exame de Exemplo B: gabarito e justificativas | Tutor | idem |
+
+Se a pasta `base-de-conhecimento/` não contiver os PDFs, baixe-os nas fontes oficiais e **mantenha os nomes acima**. Se usar outros nomes, atualize a tabela "BASE DE CONHECIMENTO" em `prompts/tutor-ctfl.md`.
+
+Os exames de exemplo v1.7BR (1º de abril de 2025) se declaram compatíveis com o Syllabus 4.0.1.
+
+---
+
+## Fluxo de estudo sugerido
+
+1. **Tutor:** montar o plano de estudos.
+2. **Tutor:** estudar capítulo por capítulo e praticar com as questões do **Exame A** ligadas a cada objetivo de aprendizagem.
+3. **Tutor:** refazer as questões erradas e revisar as seções indicadas.
+4. **Tutor:** fazer o **Exame B** completo como simulado inédito.
+5. **Treinador:** treinar em lotes adaptativos nos pontos fracos até a data da prova.
+
+---
+
+## Problemas conhecidos nos materiais traduzidos (BR)
+
+Encontrados durante os estudos. Ajudam a não se confundir com erros de tradução:
+
+**Exame B**
+- No arquivo de respostas, as alternativas **erradas** também aparecem como "está correto" (o original provavelmente dizia "is not correct"). Guie-se pelo **gabarito** e pelo conteúdo da justificativa.
+- Q2: as alternativas b) e d) têm o mesmo texto.
+- Q11: o enunciado traz "orientada a testes (TDD)" e acaba entregando a resposta. O objetivo FL-2.1.3 trata de abordagens que **priorizam o teste**.
+- Q16: a alternativa d) está cortada no início.
+- Q18: "avaliações" significa **revisões**; o item B está truncado; "Escriba" e "Secretário" correspondem ao **Relator (registrador)** do Syllabus.
+- Q23: a justificativa usa rótulos E1–E5 que não aparecem na figura da questão.
+- Q32: o TC3 aparece sem a letra do produto (é o produto A).
+- Q34: aceite e transferência são chamados de "atividades de mitigação", mas o Syllabus 5.2.4 os trata como opções de resposta ao risco **distintas** da mitigação.
+
+**Exame A**
+- Q21: enunciado truncado. Q31: alternativa e) truncada.
+- Q17: a justificativa diz que walkthroughs exigem moderador, o que diverge do Syllabus 3.2.4.
+- A4: a justificativa chama a carta de teste de "plano de teste".
+
+**Syllabus e glossário**
+- Aceite do risco, transferência do risco e plano de contingência só são citados na seção 5.2.4, sem definição no Syllabus nem no glossário.
+- "Burndown" não aparece no glossário. É citado na seção 5.3.3.
+
+---
+
+## Limitações
+
+- O Claude pode errar. Por isso, os dois prompts exigem a citação do trecho e da seção do Syllabus em cada explicação ou correção: confira sempre.
+- As questões geradas pelo Treinador são material de apoio e **não substituem** os exames de exemplo oficiais.
+- Número de questões, duração e nota de aprovação da prova **não constam** nos materiais. Consulte os canais oficiais do ISTQB/BSTQB.
+
+---
+
+## Direitos autorais
+
+O Syllabus, o Glossário e os Exames de Exemplo são © International Software Testing Qualifications Board (ISTQB®). O aviso de direitos autorais dos exames de exemplo diz:
+
+> "Trechos deste documento podem ser copiados para uso não comercial, desde que a fonte seja citada."
+>
+> "Qualquer outra utilização deste exame de amostra é proibida sem a prévia autorização por escrito do ISTQB®."
+
+Verifique os termos de uso de cada documento antes de redistribuí-lo. Os prompts deste repositório não incluem conteúdo dos documentos do ISTQB®.
