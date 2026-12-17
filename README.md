@@ -166,7 +166,6 @@ Encontrados durante os estudos. Ajudam a não se confundir com erros de traduç�
 
 - O Claude pode errar. Por isso, os dois prompts exigem a citação do trecho e da seção do Syllabus em cada explicação ou correção: confira sempre.
 - As questões geradas (pelo Treinador ou da pasta `Questões geradas/`) são material de apoio e **não substituem** os exames de exemplo oficiais.
-- Número de questões, duração e nota de aprovação da prova **não constam** nos materiais. Consulte os canais oficiais do ISTQB/BSTQB.
 
 ---
 
