@@ -5,7 +5,9 @@ Prompts para montar dois assistentes de estudo no **Claude (Projetos)** para a c
 - **Tutor CTFL**: monta o plano de estudos, explica o Syllabus, consulta o glossário e conduz a prática com os **Exames de Exemplo A e B oficiais**.
 - **Treinador CTFL**: gera **questões inéditas baseadas apenas no Syllabus** e direciona o treino para os seus pontos fracos, usando um registro de desempenho que é atualizado a cada sessão.
 
-> **Aviso:** este é um projeto pessoal de estudo, sem vínculo com o ISTQB® ou o BSTQB. ISTQB® é marca registrada do International Software Testing Qualifications Board. As questões geradas pelo Treinador **não são oficiais**.
+O repositório também traz **5 simulados gerados (230 questões)** que eu fiz e respondi durante os estudos. Veja [Questões geradas](#questões-geradas).
+
+> **Aviso:** este é um projeto pessoal de estudo, sem vínculo com o ISTQB® ou o BSTQB. ISTQB® é marca registrada do International Software Testing Qualifications Board. As questões geradas **não são oficiais**.
 
 ---
 
@@ -33,6 +35,12 @@ Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Ne
 │   └── treinador-ctfl.md              # instruções do projeto Treinador CTFL
 ├── templates/
 │   └── registro_de_desempenho.md      # modelo do registro usado pelo Treinador
+├── Questões geradas/                  # simulados gerados (não oficiais)
+│   ├── Simulado gerado CTFL 4.0 — 40 questões v1.pdf
+│   ├── Simulado gerado CTFL 4.0 — 2º simulado (40 questões).pdf
+│   ├── Simulado gerado CTFL 4.0 — 3º simulado (40 questões).pdf
+│   ├── Simulado gerado CTFL 4.0 — 4º simulado (Cap. 4 e 5, 50 questões).pdf
+│   └── Simulado gerado CTFL 4.0 — 5º simulado (Cap. 1 a 3, 60 questões).pdf
 └── base-de-conhecimento/
     ├── syllabus_ctfl_4.0br.pdf
     ├── search_result_17112026.pdf     # glossário
@@ -100,6 +108,25 @@ Os exames de exemplo v1.7BR (1º de abril de 2025) se declaram compatíveis com 
 
 ---
 
+## Questões geradas
+
+Simulados com questões geradas a partir do Syllabus, que eu fiz e respondi durante a preparação. Servem como prática extra depois dos Exames A e B oficiais.
+
+| Simulado | Escopo | Questões |
+|---|---|---|
+| [1º simulado](<Questões geradas/Simulado gerado CTFL 4.0 — 40 questões v1.pdf>) | Completo | 40 |
+| [2º simulado](<Questões geradas/Simulado gerado CTFL 4.0 — 2º simulado (40 questões).pdf>) | Completo | 40 |
+| [3º simulado](<Questões geradas/Simulado gerado CTFL 4.0 — 3º simulado (40 questões).pdf>) | Completo | 40 |
+| [4º simulado](<Questões geradas/Simulado gerado CTFL 4.0 — 4º simulado (Cap. 4 e 5, 50 questões).pdf>) | Capítulos 4 e 5 | 50 |
+| [5º simulado](<Questões geradas/Simulado gerado CTFL 4.0 — 5º simulado (Cap. 1 a 3, 60 questões).pdf>) | Capítulos 1 a 3 | 60 |
+| **Total** | | **230** |
+
+**Como aproveitar melhor:**
+- Use os simulados completos (1º a 3º) para medir o desempenho geral, e o 4º e o 5º para reforçar capítulos específicos.
+- As questões **não são oficiais** e podem conter erros. Em caso de dúvida sobre um gabarito, confira a seção correspondente do Syllabus, que é sempre a referência final.
+
+---
+
 ## Fluxo de estudo sugerido
 
 1. **Tutor:** montar o plano de estudos.
@@ -107,6 +134,7 @@ Os exames de exemplo v1.7BR (1º de abril de 2025) se declaram compatíveis com 
 3. **Tutor:** refazer as questões erradas e revisar as seções indicadas.
 4. **Tutor:** fazer o **Exame B** completo como simulado inédito.
 5. **Treinador:** treinar em lotes adaptativos nos pontos fracos até a data da prova.
+6. **Prática extra:** resolver os simulados da pasta [`Questões geradas/`](#questões-geradas).
 
 ---
 
@@ -138,7 +166,7 @@ Encontrados durante os estudos. Ajudam a não se confundir com erros de traduç�
 ## Limitações
 
 - O Claude pode errar. Por isso, os dois prompts exigem a citação do trecho e da seção do Syllabus em cada explicação ou correção: confira sempre.
-- As questões geradas pelo Treinador são material de apoio e **não substituem** os exames de exemplo oficiais.
+- As questões geradas (pelo Treinador ou da pasta `Questões geradas/`) são material de apoio e **não substituem** os exames de exemplo oficiais.
 - Número de questões, duração e nota de aprovação da prova **não constam** nos materiais. Consulte os canais oficiais do ISTQB/BSTQB.
 
 ---
@@ -151,4 +179,4 @@ O Syllabus, o Glossário e os Exames de Exemplo são © International Software T
 >
 > "Qualquer outra utilização deste exame de amostra é proibida sem a prévia autorização por escrito do ISTQB®."
 
-Verifique os termos de uso de cada documento antes de redistribuí-lo. Os prompts deste repositório não incluem conteúdo dos documentos do ISTQB®.
+Verifique os termos de uso de cada documento antes de redistribuí-lo. Os prompts deste repositório não incluem conteúdo dos documentos do ISTQB®. As questões da pasta `Questões geradas/` são material próprio e não oficial.
