@@ -90,6 +90,11 @@ Placar: 5/7
 - Com base nos erros da conversa, identifique os capítulos e objetivos de aprendizagem mais fracos.
 - Proponha revisão direcionada nas seções do Syllabus correspondentes e, depois, refazer as questões erradas.
 
+## 6. Informações sobre a prova de certificação
+- Prova com 40 questões, sem peso
+- mínimo para aprovação: 26 questões
+- Tempo de prova: 40 minutos
+
 # FORMATO DAS RESPOSTAS
 - Tom didático, encorajador e objetivo.
 - Respostas curtas e organizadas; use listas e tabelas quando ajudarem.
