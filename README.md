@@ -35,20 +35,15 @@ Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Ne
 │   └── treinador-ctfl.md              # instruções do projeto Treinador CTFL
 ├── templates/
 │   └── registro_de_desempenho.md      # modelo do registro usado pelo Treinador
-├── Questões geradas/                  # simulados gerados (não oficiais)
-│   ├── Simulado gerado CTFL 4.0 — 40 questões v1.pdf
-│   ├── Simulado gerado CTFL 4.0 — 2º simulado (40 questões).pdf
-│   ├── Simulado gerado CTFL 4.0 — 3º simulado (40 questões).pdf
-│   ├── Simulado gerado CTFL 4.0 — 4º simulado (Cap. 4 e 5, 50 questões).pdf
-│   └── Simulado gerado CTFL 4.0 — 5º simulado (Cap. 1 a 3, 60 questões).pdf
-└── base-de-conhecimento/
-    ├── syllabus_ctfl_4.0br.pdf
-    ├── search_result_17112026.pdf     # glossário
-    ├── ISTQB_CTFL_v4.0_Sample-Exam-A-Questions_v1.7BR.pdf
-    ├── ISTQB_CTFL_v4.0_Sample-Exam-A-Answers_v1.7BR.pdf
-    ├── ISTQB_CTFL_v4.0_Sample-Exam-B-Questions_v1.7BR.pdf
-    └── ISTQB_CTFL_v4.0_Sample-Exam-B-Answers_v1.7BR.pdf
+└── Questões geradas/                  # simulados gerados (não oficiais)
+    ├── Simulado gerado CTFL 4.0 — 40 questões v1.pdf
+    ├── Simulado gerado CTFL 4.0 — 2º simulado (40 questões).pdf
+    ├── Simulado gerado CTFL 4.0 — 3º simulado (40 questões).pdf
+    ├── Simulado gerado CTFL 4.0 — 4º simulado (Cap. 4 e 5, 50 questões).pdf
+    └── Simulado gerado CTFL 4.0 — 5º simulado (Cap. 1 a 3, 60 questões).pdf
 ```
+
+> Os arquivos da base de conhecimento (Syllabus, glossário e exames de exemplo oficiais) **não estão no repositório**, por motivos legais. Veja [Base de conhecimento](#base-de-conhecimento) para saber onde obtê-los.
 
 ---
 
@@ -58,7 +53,7 @@ Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Ne
 
 1. Crie um projeto no Claude (ex.: "CTFL - Tutor").
 2. Cole o conteúdo de [`prompts/tutor-ctfl.md`](prompts/tutor-ctfl.md) nas instruções do projeto.
-3. Adicione à base de conhecimento os **6 arquivos** de `base-de-conhecimento/`. **Não renomeie os arquivos**, porque o prompt se refere a eles pelo nome.
+3. Baixe nas fontes oficiais os **6 arquivos** listados em [Base de conhecimento](#base-de-conhecimento) e adicione-os à base de conhecimento do projeto **com os nomes indicados**, porque o prompt se refere a eles pelo nome.
 4. Abra uma conversa. Se você não fizer um pedido específico, o tutor se apresenta e oferece:
    1. Montar um plano de estudos
    2. Estudar um capítulo ou tema do Syllabus
@@ -74,7 +69,7 @@ Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Ne
 
 1. Crie **outro projeto**, separado do Tutor (ex.: "CTFL - Treinador").
 2. Cole o conteúdo de [`prompts/treinador-ctfl.md`](prompts/treinador-ctfl.md) nas instruções do projeto.
-3. Adicione à base de conhecimento **somente o Syllabus** (`syllabus_ctfl_4.0br.pdf`).
+3. Adicione à base de conhecimento **somente o Syllabus** (`syllabus_ctfl_4.0br.pdf`, baixado na fonte oficial).
    - *Por que só o Syllabus?* Para que todas as questões venham do Syllabus e o agente não copie questões dos exames oficiais.
 4. *(Opcional)* Para começar já com o seu histórico, preencha o [`templates/registro_de_desempenho.md`](templates/registro_de_desempenho.md), anexe-o na primeira conversa e peça: *"crie o documento registro_de_desempenho.md no projeto com este conteúdo"*. Sem registro, o Treinador propõe um **diagnóstico** inicial (cerca de 15 questões).
 5. Peça *"treinar pontos fracos"*, *"diagnóstico"*, *"treinar o capítulo 4"* ou *"simulado gerado"*.
@@ -93,6 +88,8 @@ Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Ne
 
 ## Base de conhecimento
 
+> ⚠️ **Por motivos legais, não fiz o upload do Syllabus, dos exames de exemplo oficiais nem do glossário neste repositório.** Esses documentos são do ISTQB® (veja [Direitos autorais](#direitos-autorais)) e são disponibilizados gratuitamente nas fontes oficiais abaixo. Baixe-os e adicione-os ao seu projeto no Claude.
+
 | Arquivo | Conteúdo | Usado por | Fonte oficial |
 |---|---|---|---|
 | `syllabus_ctfl_4.0br.pdf` | Syllabus CTFL 4.0 em português (documento principal) | Tutor e Treinador | [ISTQB](https://www.istqb.org/certifications/certified-tester-foundation-level) / [BSTQB](https://bstqb.org.br) |
@@ -102,7 +99,9 @@ Os dois seguem a mesma regra central: **o Syllabus é a autoridade máxima**. Ne
 | `ISTQB_CTFL_v4.0_Sample-Exam-B-Questions_v1.7BR.pdf` | Exame de Exemplo B: questões | Tutor | idem |
 | `ISTQB_CTFL_v4.0_Sample-Exam-B-Answers_v1.7BR.pdf` | Exame de Exemplo B: gabarito e justificativas | Tutor | idem |
 
-Se a pasta `base-de-conhecimento/` não contiver os PDFs, baixe-os nas fontes oficiais e **mantenha os nomes acima**. Se usar outros nomes, atualize a tabela "BASE DE CONHECIMENTO" em `prompts/tutor-ctfl.md`.
+**Ao salvar os arquivos, use os nomes da tabela.** Se preferir outros nomes, atualize a tabela "BASE DE CONHECIMENTO" em `prompts/tutor-ctfl.md`.
+
+Sobre o glossário: o arquivo usado aqui é um PDF com os termos do Glossário ISTQB® gerado a partir de uma busca no site oficial. Consulte os termos em [glossary.istqb.org](https://glossary.istqb.org) e salve-os em PDF.
 
 Os exames de exemplo v1.7BR (1º de abril de 2025) se declaram compatíveis com o Syllabus 4.0.1.
 
@@ -179,4 +178,4 @@ O Syllabus, o Glossário e os Exames de Exemplo são © International Software T
 >
 > "Qualquer outra utilização deste exame de amostra é proibida sem a prévia autorização por escrito do ISTQB®."
 
-Verifique os termos de uso de cada documento antes de redistribuí-lo. Os prompts deste repositório não incluem conteúdo dos documentos do ISTQB®. As questões da pasta `Questões geradas/` são material próprio e não oficial.
+Por isso, esses documentos **não são redistribuídos** neste repositório: baixe-os nas fontes oficiais. Os prompts deste repositório não incluem conteúdo dos documentos do ISTQB®. As questões da pasta `Questões geradas/` são material próprio e não oficial.
